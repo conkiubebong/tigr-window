@@ -1,0 +1,10 @@
+{
+  "name": "tigr-window",
+  "description": "Create and manage native windows on Windows and Linux.",
+  "latest": "",
+  "versions": {},
+  "imports": [
+    "window"
+  ],
+  "verified_targets": []
+}
