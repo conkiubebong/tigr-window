@@ -1,0 +1,43 @@
+"""Create and manage native windows on Windows and Linux.
+
+Supported targets: windows-x64 (full). linux-x64: stubs raise NotImplementedError.
+
+Windows: backed by user32.dll (RegisterClassExW, CreateWindowExW, PeekMessageW).
+Linux: import ``tigr_window.window_linux`` directly for a stub that documents the
+  missing X11/Wayland support.
+
+Example (Windows)::
+
+    import window
+
+    cfg = window.WindowConfig()
+    cfg.title = "Hello"
+    cfg.width = 640
+    cfg.height = 480
+    hwnd = window.window_create(cfg)
+    running = True
+    while running:
+        ev = window.window_poll_event(hwnd, 16)
+        if ev.kind == "close":
+            running = False
+        elif ev.kind == "redraw":
+            pass  # draw here
+    window.window_destroy(hwnd)
+"""
+
+from window.window_win import WindowConfig
+from window.window_win import WindowEvent
+from window.window_win import MonitorInfo
+from window.window_win import window_create
+from window.window_win import window_destroy
+from window.window_win import window_set_title
+from window.window_win import window_set_visible
+from window.window_win import window_set_size
+from window.window_win import window_set_position
+from window.window_win import window_set_fullscreen
+from window.window_win import window_get_size
+from window.window_win import window_get_position
+from window.window_win import window_poll_event
+from window.window_win import window_process_messages
+from window.window_win import monitors
+from window.window_win import primary_monitor

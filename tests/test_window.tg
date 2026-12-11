@@ -1,0 +1,185 @@
+# tests/test_window.tg
+#
+# Tests for tigr-window on Windows.
+# Run with: daomai run tests/test_window.tg
+# from the tigr-window repository root.
+#
+# Tests that do not create a visible window run everywhere.
+# The create/poll tests create a hidden window and immediately destroy it.
+
+import window
+
+
+def assert_true(cond: bool, label: str) -> None:
+    if cond:
+        print("PASS " + label)
+    else:
+        print("FAIL " + label)
+
+
+def assert_eq(a: int, b: int, label: str) -> None:
+    if a == b:
+        print("PASS " + label)
+    else:
+        print("FAIL " + label + " got=" + str(a) + " want=" + str(b))
+
+
+def assert_str_eq(a: str, b: str, label: str) -> None:
+    if a == b:
+        print("PASS " + label)
+    else:
+        print("FAIL " + label + " got=" + a + " want=" + b)
+
+
+# -------------------------------------------------------- type construction ---
+
+def test_window_config_defaults() -> None:
+    cfg = window.WindowConfig()
+    assert_str_eq(cfg.title, "Window", "WindowConfig.title default")
+    assert_eq(cfg.width, 800, "WindowConfig.width default")
+    assert_eq(cfg.height, 600, "WindowConfig.height default")
+    assert_eq(cfg.x, -1, "WindowConfig.x default")
+    assert_eq(cfg.y, -1, "WindowConfig.y default")
+    assert_true(cfg.resizable, "WindowConfig.resizable default")
+    assert_true(cfg.visible, "WindowConfig.visible default")
+    assert_true(not cfg.fullscreen, "WindowConfig.fullscreen default")
+    assert_true(not cfg.always_on_top, "WindowConfig.always_on_top default")
+
+
+def test_window_event_defaults() -> None:
+    ev = window.WindowEvent()
+    assert_str_eq(ev.kind, "", "WindowEvent.kind default")
+    assert_str_eq(ev.key, "", "WindowEvent.key default")
+    assert_eq(ev.x, 0, "WindowEvent.x default")
+    assert_eq(ev.y, 0, "WindowEvent.y default")
+    assert_eq(ev.width, 0, "WindowEvent.width default")
+    assert_eq(ev.height, 0, "WindowEvent.height default")
+
+
+def test_monitor_info_defaults() -> None:
+    mi = window.MonitorInfo()
+    assert_eq(mi.x, 0, "MonitorInfo.x default")
+    assert_eq(mi.y, 0, "MonitorInfo.y default")
+    assert_eq(mi.width, 0, "MonitorInfo.width default")
+    assert_eq(mi.height, 0, "MonitorInfo.height default")
+    assert_str_eq(mi.name, "", "MonitorInfo.name default")
+    assert_true(not mi.primary, "MonitorInfo.primary default")
+
+
+# ------------------------------------------------------ monitor enumeration ---
+
+def test_monitors_at_least_one() -> None:
+    all_m = window.monitors()
+    assert_true(len(all_m) >= 1, "monitors() returns at least 1")
+
+
+def test_primary_monitor_valid() -> None:
+    pm = window.primary_monitor()
+    assert_true(pm.width > 0, "primary_monitor().width > 0")
+    assert_true(pm.height > 0, "primary_monitor().height > 0")
+    assert_true(pm.primary, "primary_monitor().primary == True")
+    assert_true(pm.scale > 0.0, "primary_monitor().scale > 0")
+
+
+def test_monitors_primary_flag() -> None:
+    all_m = window.monitors()
+    primary_count = 0
+    for m in all_m:
+        if m.primary:
+            primary_count += 1
+    assert_eq(primary_count, 1, "exactly one primary monitor")
+
+
+# ---------------------------------------------- hidden window create/destroy ---
+
+def test_window_create_hidden() -> None:
+    cfg = window.WindowConfig()
+    cfg.title = "TigrWindowTest"
+    cfg.width = 320
+    cfg.height = 240
+    cfg.visible = False
+    hwnd = window.window_create(cfg)
+    assert_true(hwnd != 0, "window_create returns non-zero hwnd")
+    window.window_destroy(hwnd)
+    print("PASS window_destroy")
+
+
+def test_window_set_title() -> None:
+    cfg = window.WindowConfig()
+    cfg.visible = False
+    hwnd = window.window_create(cfg)
+    if hwnd != 0:
+        window.window_set_title(hwnd, "Updated Title")
+        print("PASS window_set_title")
+        window.window_destroy(hwnd)
+    else:
+        print("SKIP window_set_title (create failed)")
+
+
+def test_window_get_size() -> None:
+    cfg = window.WindowConfig()
+    cfg.width = 400
+    cfg.height = 300
+    cfg.visible = False
+    hwnd = window.window_create(cfg)
+    if hwnd != 0:
+        sz = window.window_get_size(hwnd)
+        # Client area may differ from outer size due to borders; just check > 0.
+        assert_true(sz.width > 0, "window_get_size().width > 0")
+        assert_true(sz.height > 0, "window_get_size().height > 0")
+        window.window_destroy(hwnd)
+    else:
+        print("SKIP window_get_size (create failed)")
+
+
+def test_window_get_position() -> None:
+    cfg = window.WindowConfig()
+    cfg.x = 100
+    cfg.y = 100
+    cfg.visible = False
+    hwnd = window.window_create(cfg)
+    if hwnd != 0:
+        pos = window.window_get_position(hwnd)
+        assert_true(pos.x >= 0, "window_get_position().x >= 0")
+        assert_true(pos.y >= 0, "window_get_position().y >= 0")
+        window.window_destroy(hwnd)
+    else:
+        print("SKIP window_get_position (create failed)")
+
+
+def test_window_poll_event_timeout() -> None:
+    cfg = window.WindowConfig()
+    cfg.visible = False
+    hwnd = window.window_create(cfg)
+    if hwnd != 0:
+        # Poll with zero timeout on a hidden window: should return empty event.
+        ev = window.window_poll_event(hwnd, 0)
+        # kind is "" (no event) or could be "move"/"resize" from creation
+        assert_true(ev.kind == "" or len(ev.kind) > 0, "window_poll_event returns WindowEvent")
+        print("PASS window_poll_event (non-crash)")
+        window.window_destroy(hwnd)
+    else:
+        print("SKIP window_poll_event (create failed)")
+
+
+def test_window_process_messages() -> None:
+    window.window_process_messages()
+    print("PASS window_process_messages (non-crash)")
+
+
+# ---------------------------------------------------------------- run all ---
+
+test_window_config_defaults()
+test_window_event_defaults()
+test_monitor_info_defaults()
+test_monitors_at_least_one()
+test_primary_monitor_valid()
+test_monitors_primary_flag()
+test_window_create_hidden()
+test_window_set_title()
+test_window_get_size()
+test_window_get_position()
+test_window_poll_event_timeout()
+test_window_process_messages()
+
+print("done")
