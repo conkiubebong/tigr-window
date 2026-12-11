@@ -1,31 +1,22 @@
 # tigr-window
 
-Create and manage native windows on Windows and Linux.
-
-Backed by `user32.dll` on Windows (RegisterClassExW, CreateWindowExW, PeekMessageW).
-Linux support raises `NotImplementedError` with a clear message until X11/Wayland is implemented.
+Create and manage native windows in Tigr programs. Windows x64 is fully supported via `user32.dll`; Linux x64 stubs raise `NotImplementedError`.
 
 ## Install
 
-```sh
+```
 daomai install tigr-window
 ```
 
-## Import
+## Quick start
 
-```python
-import window
-```
-
-## Example
-
-```python
+```tigr
 import window
 
 cfg = window.WindowConfig()
-cfg.title = "Hello, Tigr"
-cfg.width = 800
-cfg.height = 600
+cfg.title = "Hello"
+cfg.width = 640
+cfg.height = 480
 hwnd = window.window_create(cfg)
 
 running = True
@@ -33,62 +24,81 @@ while running:
     ev = window.window_poll_event(hwnd, 16)
     if ev.kind == "close":
         running = False
-    elif ev.kind == "resize":
-        print("resized to " + str(ev.width) + "x" + str(ev.height))
-    elif ev.kind == "keydown":
-        print("key: " + ev.key)
+    elif ev.kind == "redraw":
+        pass  # draw here
 
 window.window_destroy(hwnd)
 ```
 
 ## API
 
-### Types
+### `window_create(cfg: WindowConfig) -> int`
+Register the window class (once) and create a native window. Returns the `HWND` as an integer.
 
-```python
-WindowConfig: {
-    title str = "Window",
-    width i64 = 800, height i64 = 600,
-    x i64 = -1, y i64 = -1,     # -1 = center on screen
-    resizable bool = True,
-    visible bool = True,
-    fullscreen bool = False,
-    always_on_top bool = False
-}
+### `window_destroy(hwnd: int) -> None`
+Destroy the window and unregister the class when no windows remain.
 
-WindowEvent: {
-    kind str,       # "close" | "resize" | "move" | "keydown" | "keyup" | "click" | "redraw" | ""
-    key str = "",   # key name for keydown/keyup (e.g. "a", "Return", "Escape", "F1")
-    x i64 = 0, y i64 = 0,
-    width i64 = 0, height i64 = 0
-}
+### `window_poll_event(hwnd: int, timeout_ms: int) -> WindowEvent`
+Dispatch pending messages and return the next queued event. Returns a `WindowEvent` with `kind == ""` when the timeout expires with no event.
 
-MonitorInfo: {
-    x i64, y i64, width i64, height i64,
-    name str, primary bool, scale f64
-}
-```
+### `window_process_messages(hwnd: int) -> None`
+Dispatch all pending messages without returning an event. Use for non-event-driven updates.
 
-### Functions
+### `window_set_title(hwnd: int, title: str) -> None`
+Change the window title.
 
-```python
-window_create(cfg: WindowConfig) -> i64         # HWND as i64, 0 on failure
-window_destroy(hwnd: i64)
-window_set_title(hwnd: i64, title: str)
-window_set_visible(hwnd: i64, visible: bool)
-window_set_size(hwnd: i64, width: i64, height: i64)
-window_set_position(hwnd: i64, x: i64, y: i64)
-window_set_fullscreen(hwnd: i64, full: bool)
-window_get_size(hwnd: i64) -> WindowEvent       # .width, .height
-window_get_position(hwnd: i64) -> WindowEvent   # .x, .y
-window_poll_event(hwnd: i64, timeout_ms: i64) -> WindowEvent
-window_process_messages()                        # pump once, non-blocking
+### `window_set_visible(hwnd: int, visible: bool) -> None`
+Show or hide the window.
 
-monitors() -> list[MonitorInfo]
-primary_monitor() -> MonitorInfo
-```
+### `window_set_size(hwnd: int, width: int, height: int) -> None`
+Resize the window.
 
-## Origin
+### `window_set_position(hwnd: int, x: int, y: int) -> None`
+Move the window.
 
-Inspired by [`tao`](https://github.com/tauri-apps/tao) (MIT / Apache-2.0, Tauri Apps).
-Windows backend uses `user32.dll` directly — no Rust dependency.
+### `window_set_fullscreen(hwnd: int, on: bool) -> None`
+Enter or exit fullscreen mode.
+
+### `window_get_size(hwnd: int) -> list[int]`
+Return `[width, height]` of the client area.
+
+### `window_get_position(hwnd: int) -> list[int]`
+Return `[x, y]` of the window's screen position.
+
+### `monitors() -> list[MonitorInfo]`
+Return information about all connected monitors.
+
+### `primary_monitor() -> MonitorInfo`
+Return the primary monitor's geometry and DPI.
+
+### `WindowConfig`
+Parameters for `window_create`.
+- `title: str` — window title (default `"Window"`)
+- `width: int` — client width (default 800)
+- `height: int` — client height (default 600)
+- `x: int` / `y: int` — initial position (-1 for OS default)
+- `resizable: bool` — allow resizing (default True)
+- `visible: bool` — show immediately (default True)
+- `fullscreen: bool` — start fullscreen (default False)
+- `always_on_top: bool` — keep above other windows (default False)
+
+### `WindowEvent`
+An event from `window_poll_event`.
+- `kind: str` — `""`, `"close"`, `"redraw"`, `"resize"`, `"move"`, `"keydown"`, `"keyup"`, or `"click"`
+- `key: str` — virtual key name for keyboard events
+- `x: int` / `y: int` — position for move or click events
+- `width: int` / `height: int` — new size for resize events
+
+### `MonitorInfo`
+Geometry and DPI of one monitor: `x`, `y`, `width`, `height`, `name`, `primary`, `scale`.
+
+## Platform support
+
+| Platform | Status |
+|----------|--------|
+| Windows x64 | ✅ |
+| Linux x64 | ❌ |
+| Android ARM64 | ❌ |
+
+## License
+MIT or Apache-2.0 — see LICENSE files.
