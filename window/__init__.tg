@@ -3,7 +3,7 @@
 Supported targets: windows-x64 (full). linux-x64: stubs raise NotImplementedError.
 
 Windows: backed by user32.dll (RegisterClassExW, CreateWindowExW, PeekMessageW).
-Linux: import ``tigr_window.window_linux`` directly for a stub that documents the
+Linux: import ``window.window_linux`` directly for a stub that documents the
   missing X11/Wayland support.
 
 Example (Windows)::

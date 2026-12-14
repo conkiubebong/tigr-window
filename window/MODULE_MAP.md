@@ -2,7 +2,7 @@
 
 ## Capabilities
 
-Distribution `tigr-window` exposes `import window` (package entry `tigr_window/__init__.tg`).
+Distribution `tigr-window` exposes `import window` (package entry `window/__init__.tg`).
 
 | Capability | Public API | Verified targets |
 | --- | --- | --- |
@@ -22,8 +22,8 @@ Distribution `tigr-window` exposes `import window` (package entry `tigr_window/_
 
 ## Source ownership
 
-Windows backend: `tigr_window/window_win.tg` — user32.dll, gdi32.dll, shcore.dll.
-Linux stub:      `tigr_window/window_linux.tg` — raises NotImplementedError; X11/Wayland pending.
+Windows backend: `window/window_win.tg` — user32.dll, gdi32.dll, shcore.dll.
+Linux stub:      `window/window_linux.tg` — raises NotImplementedError; X11/Wayland pending.
 
 ## Dependencies
 
