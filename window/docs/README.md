@@ -1,7 +1,7 @@
-# tigr-window documentation
+# tigr_window documentation
 
 ```
-daomai install tigr-window
+daomai install tigr_window
 ```
 
 ```tigr

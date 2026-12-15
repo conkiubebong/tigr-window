@@ -1,6 +1,6 @@
-# tests/run_tests.ps1  — Build and run the tigr-window test suite.
+# tests/run_tests.ps1  — Build and run the tigr_window test suite.
 #
-# Usage (from the tigr-window repository root):
+# Usage (from the tigr_window repository root):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1
 #
 # Optional environment variables:

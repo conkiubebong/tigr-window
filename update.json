@@ -1,17 +1,15 @@
 {
-    "name":  "tigr-window",
-    "description":  "Create and manage native windows on Windows and Linux.",
-    "latest":  "v0.1.0",
-    "versions":  {
-                     "v0.1.0":  {
-                                    "url":  "https://github.com/conkiubebong/tigr-window/releases/download/v0.1.0/tigr-window-v0.1.0.zip",
-                                    "sha256":  "a446948391c33c935e88cc55c0fee30c62f403af86a8098f6da2672ab6acd3e2"
-                                }
-                 },
-    "imports":  [
-                    "window"
-                ],
-    "verified_targets":  [
-
-                         ]
+  "name": "tigr_window",
+  "description": "Create and manage native windows on Windows and Linux.",
+  "latest": "v0.1.0",
+  "versions": {
+    "v0.1.0": {
+      "url": "https://github.com/conkiubebong/tigr-window/releases/download/v0.1.0/tigr-window-v0.1.0.zip",
+      "sha256": "a446948391c33c935e88cc55c0fee30c62f403af86a8098f6da2672ab6acd3e2"
+    }
+  },
+  "imports": [
+    "window"
+  ],
+  "verified_targets": []
 }

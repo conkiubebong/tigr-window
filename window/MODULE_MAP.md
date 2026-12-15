@@ -2,7 +2,7 @@
 
 ## Capabilities
 
-Distribution `tigr-window` exposes `import window` (package entry `window/__init__.tg`).
+Distribution `tigr_window` exposes `import window` (package entry `window/__init__.tg`).
 
 | Capability | Public API | Verified targets |
 | --- | --- | --- |

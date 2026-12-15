@@ -1,11 +1,11 @@
-# tigr-window
+# tigr_window
 
 Native windows for Tigr programs on Windows x64, through `user32.dll`: create and control windows, read close, resize, move, redraw, key and click events, and list monitors. The module has no drawing functions. Linux is not supported yet.
 
 ## Install
 
 ```
-daomai install tigr-window
+daomai install tigr_window
 ```
 
 ## Quick start
