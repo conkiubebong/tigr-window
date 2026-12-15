@@ -71,7 +71,7 @@ class MonitorInfo:
         self.scale = 1.0
 
 
-_ERR: str = "tigr-window: requires X11/Wayland support (not yet implemented on linux-x64)"
+_ERR: str = "tigr_window: requires X11/Wayland support (not yet implemented on linux-x64)"
 
 
 def window_create(cfg: WindowConfig) -> int:

@@ -1,6 +1,10 @@
 {
   "name": "tigr_window",
   "description": "Create and manage native windows on Windows and Linux.",
+  "summary": "Native windows on Windows x64 via user32.dll: create and control windows, close, resize, move, key and click events, monitor listing; no drawing.",
+  "domain": "ui-desktop",
+  "use_when": "Use it to open and manage native windows and handle events; it has no drawing, so pair it with a renderer.",
+  "keywords": ["window", "user32", "gui", "hwnd", "monitor", "events", "keyboard", "mouse", "windows"],
   "latest": "v0.2.0",
   "versions": {
     "v0.1.0": {

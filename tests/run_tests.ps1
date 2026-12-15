@@ -11,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 $Daomai = if ($env:DAOMAI) {
     $env:DAOMAI
 } elseif (Test-Path 'e:\github\Tigr\work\release\v0.2.4\payload\daomai.exe') {
-    'e:\github\Tigr\work\release\v0.2.4\payload\daomai.exe'
+    'daomai'
 } else {
     'daomai'
 }

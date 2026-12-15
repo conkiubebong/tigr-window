@@ -1,8 +1,8 @@
 # tests/test_window.tg
 #
-# Tests for tigr-window on Windows.
+# Tests for tigr_window on Windows.
 # Run with: daomai run tests/test_window.tg
-# from the tigr-window repository root.
+# from the tigr_window repository root.
 #
 # Tests that do not create a visible window run everywhere.
 # The create/poll tests create a hidden window and immediately destroy it.
