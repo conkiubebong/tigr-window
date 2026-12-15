@@ -4,8 +4,18 @@
   "summary": "Native windows on Windows x64 via user32.dll: create and control windows, close, resize, move, key and click events, monitor listing; no drawing.",
   "domain": "ui-desktop",
   "use_when": "Use it to open and manage native windows and handle events; it has no drawing, so pair it with a renderer.",
-  "keywords": ["window", "user32", "gui", "hwnd", "monitor", "events", "keyboard", "mouse", "windows"],
-  "latest": "v0.2.0",
+  "keywords": [
+    "window",
+    "user32",
+    "gui",
+    "hwnd",
+    "monitor",
+    "events",
+    "keyboard",
+    "mouse",
+    "windows"
+  ],
+  "latest": "v0.2.1",
   "versions": {
     "v0.1.0": {
       "url": "https://github.com/conkiubebong/tigr-window/releases/download/v0.1.0/tigr-window-v0.1.0.zip",
@@ -14,6 +24,12 @@
     "v0.2.0": {
       "url": "https://github.com/conkiubebong/tigr_window/releases/download/v0.2.0/tigr_window-v0.2.0.zip",
       "sha256": "fa96b031bbc2b87b8ab9d73440aa5fb29d8865719742b807466fe9a683c3d46c",
+      "date": "2026-12-15",
+      "dependencies": {}
+    },
+    "v0.2.1": {
+      "url": "https://github.com/conkiubebong/tigr_window/releases/download/v0.2.1/tigr_window-v0.2.1.zip",
+      "sha256": "9a53ed6089863b3834eb61e5bc696baf2b16d167eaf9cd42ffbe1937fefcff37",
       "date": "2026-12-15",
       "dependencies": {}
     }
